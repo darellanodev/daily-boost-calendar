@@ -10,6 +10,7 @@ import { CalendarItem } from '../../models/CalendarItem'
 import {
   getDates,
   getDayItems,
+  getLongestStreak,
   getTotalContributions,
   getActiveDaysFromCalendar,
 } from './calendar'
@@ -39,7 +40,7 @@ export const Page: React.FC<PageProps> = ({ onLogout, activeIdCalendar }) => {
   const [isActiveNextCalendar, setIsActiveNextCalendar] =
     React.useState<boolean>(true)
   let currentStreak = 0
-  let longestStreak = 0
+  const longestStreak = getLongestStreak(daysItems)
 
   const handleLogout = (): void => {
     setUser(undefined)

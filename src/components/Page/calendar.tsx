@@ -30,6 +30,17 @@ export const getTotalContributions = (daysItem: DayItem[]) => {
   }
   return totalContributions
 }
+
+export const getLongestStreak = (days: DayItem[]) => {
+  let current = 0
+  let longest = 0
+  for (const day of days) {
+    current = day.completed ? current + 1 : 0
+    longest = Math.max(longest, current)
+  }
+  return longest
+}
+
 export const getActiveDaysFromCalendar = (
   id: number,
   calendars: CalendarItem[],
